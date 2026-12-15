@@ -10,7 +10,7 @@ const SOURCES = [
 
 const MusicToggle = () => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(true);
 
   useEffect(() => {
     return () => {
