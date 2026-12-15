@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@500;700&display=swap');
+
+@layer base {
+  :root {
+    /* Midnight magical palette */
+    --background: 240 45% 5%;
+    --foreground: 40 60% 95%;
+
+    --card: 240 35% 10%;
+    --card-foreground: 40 60% 95%;
+
+    --popover: 240 40% 8%;
+    --popover-foreground: 40 60% 95%;
+
+    /* Rose gold primary */
+    --primary: 22 75% 70%;
+    --primary-foreground: 240 45% 8%;
+    --primary-glow: 30 90% 75%;
+
+    /* Lavender secondary */
+    --secondary: 270 50% 70%;
+    --secondary-foreground: 240 45% 8%;
+
+    --muted: 240 30% 15%;
+    --muted-foreground: 40 25% 75%;
+
+    /* Soft pink accent */
+    --accent: 340 70% 75%;
+    --accent-foreground: 240 45% 8%;
+
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 270 30% 25%;
+    --input: 240 30% 15%;
+    --ring: 22 75% 70%;
+
+    --radius: 1rem;
+
+    /* Magical gradients */
+    --gradient-night: radial-gradient(ellipse at top, hsl(260 60% 15%) 0%, hsl(240 50% 7%) 50%, hsl(240 60% 3%) 100%);
+    --gradient-rose-gold: linear-gradient(135deg, hsl(22 80% 75%) 0%, hsl(340 75% 75%) 50%, hsl(280 65% 70%) 100%);
+    --gradient-aurora: linear-gradient(135deg, hsl(270 70% 65%) 0%, hsl(340 75% 75%) 50%, hsl(22 90% 75%) 100%);
+    --gradient-glow: radial-gradient(circle, hsl(30 90% 75% / 0.4) 0%, transparent 70%);
+    --gradient-glass: linear-gradient(135deg, hsl(270 50% 50% / 0.15) 0%, hsl(340 50% 50% / 0.1) 100%);
+
+    /* Magical shadows */
+    --shadow-glow: 0 0 60px hsl(30 90% 75% / 0.5), 0 0 120px hsl(340 70% 70% / 0.3);
+    --shadow-soft-glow: 0 0 40px hsl(270 60% 70% / 0.4);
+    --shadow-elegant: 0 25px 80px -20px hsl(280 60% 30% / 0.6);
+
+    /* Transitions */
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-magical: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* 🌹 Rose - soft pinks & blush */
+  [data-theme="rose"] {
+    --background: 340 40% 7%;
+    --foreground: 30 60% 96%;
+    --card: 340 35% 12%;
+    --card-foreground: 30 60% 96%;
+    --popover: 340 40% 10%;
+    --popover-foreground: 30 60% 96%;
+    --primary: 340 80% 72%;
+    --primary-foreground: 340 45% 10%;
+    --primary-glow: 350 90% 80%;
+    --secondary: 20 75% 72%;
+    --secondary-foreground: 340 45% 10%;
+    --muted: 340 25% 18%;
+    --muted-foreground: 30 25% 80%;
+    --accent: 0 75% 75%;
+    --accent-foreground: 340 45% 10%;
+    --border: 340 30% 28%;
+    --input: 340 25% 18%;
+    --ring: 340 80% 72%;
+    --gradient-night: radial-gradient(ellipse at top, hsl(340 60% 18%) 0%, hsl(340 50% 9%) 50%, hsl(340 60% 5%) 100%);
+    --gradient-rose-gold: linear-gradient(135deg, hsl(340 85% 78%) 0%, hsl(0 80% 75%) 50%, hsl(20 85% 75%) 100%);
+    --gradient-aurora: linear-gradient(135deg, hsl(340 80% 70%) 0%, hsl(0 75% 75%) 50%, hsl(20 90% 75%) 100%);
+  }
+
+  /* 🌊 Ocean - deep blues & teals */
+  [data-theme="ocean"] {
+    --background: 210 50% 6%;
+    --foreground: 190 50% 95%;
+    --card: 210 40% 11%;
+    --card-foreground: 190 50% 95%;
+    --popover: 210 45% 9%;
+    --popover-foreground: 190 50% 95%;
+    --primary: 190 80% 65%;
+    --primary-foreground: 210 50% 8%;
+    --primary-glow: 180 90% 70%;
+    --secondary: 220 70% 70%;
+    --secondary-foreground: 210 50% 8%;
+    --muted: 210 30% 16%;
+    --muted-foreground: 190 25% 75%;
+    --accent: 170 70% 65%;
+    --accent-foreground: 210 50% 8%;
+    --border: 210 35% 26%;
+    --input: 210 30% 16%;
+    --ring: 190 80% 65%;
+    --gradient-night: radial-gradient(ellipse at top, hsl(210 65% 16%) 0%, hsl(210 55% 8%) 50%, hsl(210 65% 4%) 100%);
+    --gradient-rose-gold: linear-gradient(135deg, hsl(190 85% 70%) 0%, hsl(170 75% 65%) 50%, hsl(220 75% 70%) 100%);
+    --gradient-aurora: linear-gradient(135deg, hsl(220 70% 65%) 0%, hsl(190 80% 70%) 50%, hsl(170 75% 65%) 100%);
+  }
+
+  /* 🌲 Forest - greens & moss */
+  [data-theme="forest"] {
+    --background: 150 40% 6%;
+    --foreground: 60 40% 95%;
+    --card: 150 35% 11%;
+    --card-foreground: 60 40% 95%;
+    --popover: 150 40% 9%;
+    --popover-foreground: 60 40% 95%;
+    --primary: 140 60% 60%;
+    --primary-foreground: 150 45% 8%;
+    --primary-glow: 120 70% 70%;
+    --secondary: 40 70% 70%;
+    --secondary-foreground: 150 45% 8%;
+    --muted: 150 25% 16%;
+    --muted-foreground: 60 20% 75%;
+    --accent: 80 60% 65%;
+    --accent-foreground: 150 45% 8%;
+    --border: 150 30% 25%;
+    --input: 150 25% 16%;
+    --ring: 140 60% 60%;
+    --gradient-night: radial-gradient(ellipse at top, hsl(150 55% 15%) 0%, hsl(150 50% 7%) 50%, hsl(150 60% 4%) 100%);
+    --gradient-rose-gold: linear-gradient(135deg, hsl(140 70% 65%) 0%, hsl(80 65% 65%) 50%, hsl(40 80% 70%) 100%);
+    --gradient-aurora: linear-gradient(135deg, hsl(120 70% 60%) 0%, hsl(80 65% 65%) 50%, hsl(40 75% 70%) 100%);
+  }
+
+  /* 🌅 Sunset - warm orange & magenta */
+  [data-theme="sunset"] {
+    --background: 20 45% 6%;
+    --foreground: 40 70% 95%;
+    --card: 20 40% 11%;
+    --card-foreground: 40 70% 95%;
+    --popover: 20 45% 9%;
+    --popover-foreground: 40 70% 95%;
+    --primary: 20 90% 65%;
+    --primary-foreground: 20 50% 8%;
+    --primary-glow: 30 95% 70%;
+    --secondary: 320 70% 70%;
+    --secondary-foreground: 20 50% 8%;
+    --muted: 20 30% 16%;
+    --muted-foreground: 40 30% 78%;
+    --accent: 340 80% 70%;
+    --accent-foreground: 20 50% 8%;
+    --border: 20 35% 26%;
+    --input: 20 30% 16%;
+    --ring: 20 90% 65%;
+    --gradient-night: radial-gradient(ellipse at top, hsl(340 55% 18%) 0%, hsl(20 50% 8%) 50%, hsl(20 65% 4%) 100%);
+    --gradient-rose-gold: linear-gradient(135deg, hsl(20 90% 70%) 0%, hsl(340 80% 70%) 50%, hsl(280 70% 70%) 100%);
+    --gradient-aurora: linear-gradient(135deg, hsl(280 70% 65%) 0%, hsl(340 80% 70%) 50%, hsl(20 95% 70%) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .font-script {
+    font-family: 'Dancing Script', cursive;
+  }
+
+  .glass-card {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--primary) / 0.2);
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .text-gradient {
+    background: var(--gradient-rose-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-aurora {
+    background: var(--gradient-aurora);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--primary-glow) / 0.6), 0 0 40px hsl(var(--primary) / 0.4);
+  }
+
+  .night-bg {
+    background: var(--gradient-night);
+  }
+}
+
+@layer utilities {
+  .animate-twinkle {
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+  .animate-shimmer {
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  33% { transform: translateY(-20px) translateX(10px); }
+  66% { transform: translateY(10px) translateX(-10px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    text-shadow: 0 0 20px hsl(var(--primary-glow) / 0.6), 0 0 40px hsl(var(--primary) / 0.4);
+  }
+  50% {
+    text-shadow: 0 0 30px hsl(var(--primary-glow) / 0.9), 0 0 60px hsl(var(--primary) / 0.7), 0 0 90px hsl(var(--accent) / 0.4);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
