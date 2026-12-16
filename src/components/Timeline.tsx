@@ -1,38 +1,34 @@
 import { motion } from "framer-motion";
+import { getPhoto } from "@/lib/photos";
 
 // Each entry highlights something beautiful about Swapna herself.
-// Replace `img` with her photos (drop them in src/assets and import, or use a URL).
+// Photos are assigned in order from src/lib/photos.ts.
 const memories = [
   {
-    img: "/images/IMG_20260527_225343.PNG",
     title: "Her Smile",
     caption: "The brightest light",
     description:
       "A smile that can turn any heavy day soft — the kind that quietly tells you everything is going to be okay.",
   },
   {
-    img: "/images/file_00000000c41c72098f340974aaf0f3bb.PNG",
     title: "Her Laughter",
     caption: "Joy in motion",
     description:
       "That contagious laugh that fills every room — full of warmth, life, and the kind of joy that stays with you.",
   },
   {
-    img: "/images/file_000000000c40720881d673773e0a00b9.PNG",
     title: "Her Grace",
     caption: "Effortlessly elegant",
     description:
       "Calm, poised, and graceful in every step — carrying herself with a quiet strength that always shines through.",
   },
   {
-    img: "/images/file_00000000d3ac720b9d06cc0efeb70ade.PNG",
     title: "Her Heart",
     caption: "Pure and kind",
     description:
       "A heart full of love for her family, her friends and everyone she holds dear — giving endlessly and never asking for anything in return.",
   },
   {
-    img: "/images/file_000000003f5c71fa9b2a8cc641fdc297.PNG",
     title: "Her Today",
     caption: "On her special day",
     description:
@@ -85,7 +81,7 @@ const Timeline = () => {
                   transition={{ duration: 0.4 }}
                 >
                   <img
-                    src={m.img}
+                    src={getPhoto(i)}
                     alt={m.title}
                     loading="lazy"
                     className="w-full aspect-[3/4] object-cover object-top transition-transform duration-700 group-hover:scale-110"

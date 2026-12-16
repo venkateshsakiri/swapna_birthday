@@ -1,62 +1,15 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
+import { PHOTOS, repeatToFill } from "@/lib/photos";
 
-// All 47 photos from /public/images
-const PHOTOS: string[] = [
-  "ChatGPT Image Jun 4, 2026 at 10_47_43 PM.PNG",
-  "ChatGPT Image Jun 4, 2026 at 11_02_54 PM.PNG",
-  "ChatGPT Image Jun 4, 2026 at 11_03_17 PM.PNG",
-  "ChatGPT Image Jun 4, 2026 at 11_03_32 PM.PNG",
-  "ChatGPT Image Jun 4, 2026 at 11_03_51 PM.PNG",
-  "ChatGPT Image Jun 5, 2026 at 06_47_33 AM.PNG",
-  "ChatGPT Image Jun 5, 2026 at 07_03_04 AM.PNG",
-  "ChatGPT Image Jun 5, 2026 at 07_49_32 AM.PNG",
-  "ChatGPT Image Jun 6, 2026 at 08_39_50 AM.PNG",
-  "IMG_20260527_225343.PNG",
-  "Screenshot_20260531_172535.JPEG",
-  "Screenshot_20260531_172807.JPEG",
-  "Screenshot_20260531_174423.JPEG",
-  // "Screenshot_20260531_174423[1].JPEG",
-  "file_0000000005dc72088dc9879fcc4f2370.PNG",
-  "file_000000000c40720881d673773e0a00b9.PNG",
-  "file_000000002670720b8b1681c69e01bdf3.PNG",
-  "file_00000000309c72088e2ade410f62db1c.PNG",
-  "file_00000000333471fab5f1a59f6ba0f111.PNG",
-  "file_00000000344071f89a1ab26e0fef6795.PNG",
-  "file_000000003f5c71fa9b2a8cc641fdc297.PNG",
-  "file_00000000415872088ee879fa5858b326.PNG",
-  "file_0000000043387208951360a08670f755.PNG",
-  "file_000000004bd47207a8bef59aa7d1b039.PNG",
-  "file_000000004dac71f893ddbd0f1bef36d6.PNG",
-  "file_0000000051687206bfea53ec3a1abbc7.PNG",
-  "file_000000005a5c7209938a5c169745d6f1.PNG",
-  "file_000000005e4471fa8f8a1114130eee96.PNG",
-  "file_000000005fa07208b78fec9b59d013dd.PNG",
-  "file_00000000607871fa848b242606429efa.PNG",
-  "file_00000000741471fa83f6e76634ab3606.PNG",
-  "file_00000000764c720983c71beed550d8de.PNG",
-  "file_0000000076f4720882c23c46b28e1320.PNG",
-  "file_000000007d5071fb93d1e6c897201b50.PNG",
-  "file_000000007dc07206bf58a9269786b659.PNG",
-  "file_000000009fac7209ae79c510a9d1bce6.PNG",
-  "file_000000009fbc720bad9c2e2090b09052.PNG",
-  "file_00000000bb5c71f8adedd12c649073df.PNG",
-  "file_00000000c41c72098f340974aaf0f3bb.PNG",
-  "file_00000000cb9c72079eeb5347b9312eeb.PNG",
-  "file_00000000d1d8720896585ea84c97f89d.PNG",
-  "file_00000000d3ac720b9d06cc0efeb70ade.PNG",
-  "file_00000000de3c7209ae513d62b69b9063.PNG",
-  "file_00000000dfcc72079284f683d83acc24.PNG",
-  // "file_00000000e908720689396d6f85d8d55c (1).PNG",
-  "file_00000000e908720689396d6f85d8d55c.PNG",
-  "file_00000000f3f47209ac70db573d43d2d7.PNG",
-].map((f) => `/images/${encodeURI(f)}`);
+// Each row needs enough photos to span a wide screen, or the loop would show a gap.
+const MIN_PHOTOS_PER_ROW = 12;
 
 // Split into 2 rows for opposite-direction scrolling
 const half = Math.ceil(PHOTOS.length / 2);
-const ROW_A = PHOTOS.slice(0, half);
-const ROW_B = PHOTOS.slice(half);
+const ROW_A = repeatToFill(PHOTOS.slice(0, half), MIN_PHOTOS_PER_ROW);
+const ROW_B = repeatToFill(PHOTOS.slice(half), MIN_PHOTOS_PER_ROW);
 
 interface RowProps {
   items: string[];

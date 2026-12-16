@@ -1,19 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
-
-const photos = [
-  "/images/ChatGPT Image Jun 4, 2026 at 11_03_51 PM.PNG",
-  "/images/ChatGPT Image Jun 5, 2026 at 06_47_33 AM.PNG",
-  "/images/ChatGPT Image Jun 5, 2026 at 07_49_32 AM.PNG",
-  "/images/ChatGPT Image Jun 6, 2026 at 08_39_50 AM.PNG",
-  "/images/file_00000000bb5c71f8adedd12c649073df.PNG",
-  "/images/file_00000000cb9c72079eeb5347b9312eeb.PNG",
-  "/images/file_00000000d1d8720896585ea84c97f89d.PNG",
-  "/images/file_000000004bd47207a8bef59aa7d1b039.PNG",
-  "/images/file_000000007d5071fb93d1e6c897201b50.PNG",
-  "/images/file_0000000043387208951360a08670f755.PNG",
-];
+import { PHOTOS } from "@/lib/photos";
 
 const Gallery = () => {
   const [active, setActive] = useState<string | null>(null);
@@ -35,7 +23,7 @@ const Gallery = () => {
         </motion.div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {photos.map((src, i) => (
+          {PHOTOS.map((src, i) => (
             <motion.div
               key={i}
               className={`relative overflow-hidden rounded-2xl glass-card cursor-pointer group ${
