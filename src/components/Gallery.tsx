@@ -22,13 +22,12 @@ const Gallery = () => {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        {/* Column layout lets each frame follow its photo's own shape, so nothing is cropped */}
+        <div className="columns-2 md:columns-3 lg:columns-4 gap-4">
           {PHOTOS.map((src, i) => (
             <motion.div
               key={i}
-              className={`relative overflow-hidden rounded-2xl glass-card cursor-pointer group ${
-                i % 5 === 0 ? "md:col-span-2 md:row-span-2 aspect-square" : "aspect-square"
-              }`}
+              className="relative mb-4 break-inside-avoid overflow-hidden rounded-2xl glass-card cursor-pointer group"
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
@@ -40,7 +39,7 @@ const Gallery = () => {
                 src={src}
                 alt={`Memory ${i + 1}`}
                 loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                className="block w-full h-auto transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="absolute inset-0 ring-1 ring-inset ring-primary/0 group-hover:ring-primary/40 transition-all duration-500 rounded-2xl" />

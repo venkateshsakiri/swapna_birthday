@@ -84,7 +84,7 @@ const Timeline = () => {
                     src={getPhoto(i)}
                     alt={m.title}
                     loading="lazy"
-                    className="w-full aspect-[3/4] object-cover object-top transition-transform duration-700 group-hover:scale-110"
+                    className="block w-full h-auto transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
                 </motion.div>

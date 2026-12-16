@@ -33,13 +33,14 @@ const Row = ({ items, reverse = false, duration = 60, onPick }: RowProps) => {
             key={i}
             type="button"
             onClick={() => onPick(src)}
-            className="relative shrink-0 w-44 sm:w-52 md:w-56 aspect-[3/4] rounded-2xl overflow-hidden glass-card focus:outline-none focus:ring-2 focus:ring-primary/60"
+            className="relative shrink-0 h-60 sm:h-72 md:h-80 rounded-2xl overflow-hidden glass-card focus:outline-none focus:ring-2 focus:ring-primary/60"
           >
             <img
               src={src}
               alt="Friend memory"
-              loading="lazy"
-              className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 hover:scale-110"
+              // Loaded eagerly: frame widths come from the photos, so late loading would make the row jump.
+              loading="eager"
+              className="block h-full w-auto max-w-none transition-transform duration-700 hover:scale-110"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500" />
           </button>
