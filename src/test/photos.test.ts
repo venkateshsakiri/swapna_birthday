@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { getPhoto, PHOTOS, repeatToFill } from "@/lib/photos";
@@ -6,6 +6,14 @@ import { getPhoto, PHOTOS, repeatToFill } from "@/lib/photos";
 describe("photos", () => {
   it.each(PHOTOS)("%s exists in the public folder", (photo) => {
     expect(existsSync(join(process.cwd(), "public", photo))).toBe(true);
+  });
+
+  it("lists every photo in the public images folder", () => {
+    const photoFiles = readdirSync(join(process.cwd(), "public", "images")).filter((name) =>
+      /^swapna-\d+\.jpg$/.test(name),
+    );
+    // If this fails, update PHOTO_COUNT in src/lib/photos.ts to match the folder.
+    expect(PHOTOS.length).toBe(photoFiles.length);
   });
 
   it("reuses earlier photos when the position exceeds the list", () => {
