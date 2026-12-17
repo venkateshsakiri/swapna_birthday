@@ -1,6 +1,6 @@
 // Photos live in public/images and are named swapna-1.jpg, swapna-2.jpg, and so on.
 // To add more: copy the next numbered .jpg files there, then increase PHOTO_COUNT.
-export const PHOTO_COUNT = 23;
+export const PHOTO_COUNT = 29;
 
 export const PHOTOS: string[] = Array.from(
   { length: PHOTO_COUNT },
