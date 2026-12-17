@@ -1,10 +1,25 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
-import { PHOTOS } from "@/lib/photos";
+import { distributeIntoColumns, PHOTOS } from "@/lib/photos";
+
+// Column counts match Tailwind's md (768px) and lg (1024px) breakpoints.
+const getColumnCount = () =>
+  window.matchMedia("(min-width: 1024px)").matches ? 4 : window.matchMedia("(min-width: 768px)").matches ? 3 : 2;
+
+const useColumnCount = () => {
+  const [columnCount, setColumnCount] = useState(getColumnCount);
+  useEffect(() => {
+    const update = () => setColumnCount(getColumnCount());
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+  return columnCount;
+};
 
 const Gallery = () => {
   const [active, setActive] = useState<string | null>(null);
+  const columns = distributeIntoColumns(PHOTOS, useColumnCount());
 
   return (
     <section className="relative py-24 sm:py-32 px-4 night-bg">
@@ -22,16 +37,23 @@ const Gallery = () => {
           </h2>
         </motion.div>
 
-        {/* Column layout lets each frame follow its photo's own shape, so nothing is cropped */}
-        <div className="columns-2 md:columns-3 lg:columns-4 gap-4">
-          {PHOTOS.map((src, i) => (
+        {/*
+          Separate flex columns let each frame follow its photo's own shape, so nothing is cropped.
+          CSS multi-column layout is avoided: iOS Safari does not report photos in later
+          columns as visible, so their fade-in never ran and left empty frames.
+        */}
+        <div className="flex items-start gap-4">
+          {columns.map((column, columnIndex) => (
+          <div key={columnIndex} className="flex min-w-0 flex-1 flex-col gap-4">
+          {column.map(({ src, index: i }) => (
             <motion.div
-              key={i}
-              className="relative mb-4 break-inside-avoid overflow-hidden rounded-2xl glass-card cursor-pointer group"
+              key={src}
+              className="relative overflow-hidden rounded-2xl glass-card cursor-pointer group"
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.08 }}
+              // Stagger across each row only, so photos further down do not wait for earlier ones.
+              transition={{ duration: 0.6, delay: columnIndex * 0.08 }}
               whileHover={{ y: -8 }}
               onClick={() => setActive(src)}
             >
@@ -44,6 +66,8 @@ const Gallery = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="absolute inset-0 ring-1 ring-inset ring-primary/0 group-hover:ring-primary/40 transition-all duration-500 rounded-2xl" />
             </motion.div>
+          ))}
+          </div>
           ))}
         </div>
       </div>

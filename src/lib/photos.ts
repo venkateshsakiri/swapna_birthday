@@ -16,3 +16,16 @@ export const repeatToFill = (items: string[], minimum: number): string[] => {
   const copies = Math.max(1, Math.ceil(minimum / items.length));
   return Array.from({ length: copies }, () => items).flat();
 };
+
+/**
+ * Deals photos left to right into `columnCount` columns, keeping each photo's
+ * original position so callers can still number them.
+ */
+export const distributeIntoColumns = (
+  items: string[],
+  columnCount: number,
+): { src: string; index: number }[][] => {
+  const columns = Array.from({ length: Math.max(1, columnCount) }, () => [] as { src: string; index: number }[]);
+  items.forEach((src, index) => columns[index % columns.length].push({ src, index }));
+  return columns;
+};
