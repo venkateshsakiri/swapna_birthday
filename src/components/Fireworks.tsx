@@ -25,6 +25,33 @@ interface Particle {
   size: number;
 }
 
+// Glow blur in device pixels, matching the original per-particle canvas shadow.
+const GLOW_BLUR = 6;
+// Particle sizes are rounded to this step so a handful of glow images cover them all.
+const SIZE_STEP = 0.1;
+
+/**
+ * Draws one glowing particle (circle plus shadow) into a small canvas once.
+ * Redrawing a canvas shadow for every particle on every frame was the main cost
+ * of this effect; copying a prepared image looks the same and is far cheaper.
+ */
+const createGlowSprite = (color: string, radius: number, dpr: number) => {
+  const deviceRadius = radius * dpr;
+  const half = Math.ceil(deviceRadius + GLOW_BLUR * 2);
+  const sprite = document.createElement("canvas");
+  sprite.width = sprite.height = half * 2;
+  const spriteContext = sprite.getContext("2d");
+  if (spriteContext) {
+    spriteContext.fillStyle = color;
+    spriteContext.shadowBlur = GLOW_BLUR;
+    spriteContext.shadowColor = color;
+    spriteContext.beginPath();
+    spriteContext.arc(half, half, deviceRadius, 0, Math.PI * 2);
+    spriteContext.fill();
+  }
+  return { sprite, half: half / dpr };
+};
+
 interface FireworksProps {
   /** 0.3 = very subtle, 1 = normal, 2 = dense */
   intensity?: number;
@@ -57,6 +84,17 @@ const Fireworks = ({ intensity = 0.5, avoidCenter = true }: FireworksProps) => {
     window.addEventListener("resize", resize);
 
     const particles: Particle[] = [];
+    const sprites = new Map<string, ReturnType<typeof createGlowSprite>>();
+    const getSprite = (color: string, size: number) => {
+      const radius = Math.round(size / SIZE_STEP) * SIZE_STEP;
+      const key = `${color}|${radius}|${dpr}`;
+      let entry = sprites.get(key);
+      if (!entry) {
+        entry = createGlowSprite(color, radius, dpr);
+        sprites.set(key, entry);
+      }
+      return entry;
+    };
 
     const burst = (x: number, y: number) => {
       const color = COLORS[Math.floor(Math.random() * COLORS.length)];
@@ -94,9 +132,9 @@ const Fireworks = ({ intensity = 0.5, avoidCenter = true }: FireworksProps) => {
       }
     };
 
-    const interval = window.setInterval(spawn, 2000);
-
+    let interval = 0;
     let raf = 0;
+    let running = false;
     const tick = () => {
       // Stronger fade -> shorter trails, less buildup
       ctx.fillStyle = "rgba(10, 10, 25, 0.32)";
@@ -113,30 +151,49 @@ const Fireworks = ({ intensity = 0.5, avoidCenter = true }: FireworksProps) => {
 
         const alpha = Math.max(0, 1 - p.life / p.maxLife) * 0.6; // capped opacity
         ctx.globalCompositeOperation = "lighter";
-        ctx.beginPath();
-        ctx.fillStyle = p.color;
         ctx.globalAlpha = alpha;
-        ctx.shadowBlur = 6;
-        ctx.shadowColor = p.color;
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
+        const { sprite, half } = getSprite(p.color, p.size);
+        ctx.drawImage(sprite, p.x - half, p.y - half, half * 2, half * 2);
 
         if (p.life >= p.maxLife) particles.splice(i, 1);
       }
       ctx.globalAlpha = 1;
-      ctx.shadowBlur = 0;
       ctx.globalCompositeOperation = "source-over";
 
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
 
-    setTimeout(spawn, 200);
+    // Run only while the fireworks are on screen and the tab is visible.
+    let isOnScreen = true;
+    const start = () => {
+      if (running) return;
+      running = true;
+      interval = window.setInterval(spawn, 2000);
+      raf = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      if (!running) return;
+      running = false;
+      window.clearInterval(interval);
+      cancelAnimationFrame(raf);
+    };
+    const updateRunning = () => (isOnScreen && !document.hidden ? start() : stop());
+    const observer = new IntersectionObserver(([entry]) => {
+      isOnScreen = entry.isIntersecting;
+      updateRunning();
+    });
+    observer.observe(canvas);
+    document.addEventListener("visibilitychange", updateRunning);
+    start();
+
+    const firstBurst = window.setTimeout(spawn, 200);
 
     return () => {
       window.removeEventListener("resize", resize);
-      window.clearInterval(interval);
-      cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", updateRunning);
+      observer.disconnect();
+      window.clearTimeout(firstBurst);
+      stop();
     };
   }, [intensity, avoidCenter]);
 

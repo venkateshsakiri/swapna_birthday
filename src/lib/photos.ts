@@ -29,3 +29,9 @@ export const distributeIntoColumns = (
   items.forEach((src, index) => columns[index % columns.length].push({ src, index }));
   return columns;
 };
+
+// Small copies made by scripts/make-thumbnails.ps1, used where photos are shown small.
+export const PHOTO_THUMBS: string[] = PHOTOS.map((photo) => photo.replace("/images/", "/images/thumbs/"));
+
+/** Converts a small copy's address back to its full-size photo. */
+export const toFullSize = (thumb: string): string => thumb.replace("/images/thumbs/", "/images/");

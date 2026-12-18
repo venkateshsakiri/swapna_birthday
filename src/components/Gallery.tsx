@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
-import { distributeIntoColumns, PHOTOS } from "@/lib/photos";
+import { distributeIntoColumns, PHOTO_THUMBS, PHOTOS } from "@/lib/photos";
 
 // Column counts match Tailwind's md (768px) and lg (1024px) breakpoints.
 const getColumnCount = () =>
@@ -48,7 +48,7 @@ const Gallery = () => {
           {column.map(({ src, index: i }) => (
             <motion.div
               key={src}
-              className="relative overflow-hidden rounded-2xl glass-card cursor-pointer group"
+              className="relative overflow-hidden rounded-2xl glass-card [backdrop-filter:none] [-webkit-backdrop-filter:none] cursor-pointer group"
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
@@ -58,7 +58,7 @@ const Gallery = () => {
               onClick={() => setActive(src)}
             >
               <img
-                src={src}
+                src={PHOTO_THUMBS[i]}
                 alt={`Memory ${i + 1}`}
                 loading="lazy"
                 className="block w-full h-auto transition-transform duration-700 group-hover:scale-105"

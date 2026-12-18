@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { distributeIntoColumns, getPhoto, PHOTOS, repeatToFill } from "@/lib/photos";
+import { distributeIntoColumns, getPhoto, PHOTO_THUMBS, PHOTOS, repeatToFill, toFullSize } from "@/lib/photos";
 
 describe("photos", () => {
   it.each(PHOTOS)("%s exists in the public folder", (photo) => {
@@ -37,5 +37,16 @@ describe("distributeIntoColumns", () => {
 
   it("uses at least one column", () => {
     expect(distributeIntoColumns(["a"], 0)).toEqual([[{ src: "a", index: 0 }]]);
+  });
+});
+
+describe("photo thumbnails", () => {
+  // If this fails, run: powershell -ExecutionPolicy Bypass -File scripts/make-thumbnails.ps1
+  it.each(PHOTO_THUMBS)("%s exists in the public folder", (thumb) => {
+    expect(existsSync(join(process.cwd(), "public", thumb))).toBe(true);
+  });
+
+  it("maps each thumbnail back to its full-size photo", () => {
+    expect(PHOTO_THUMBS.map(toFullSize)).toEqual(PHOTOS);
   });
 });

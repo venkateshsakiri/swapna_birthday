@@ -76,7 +76,7 @@ const Timeline = () => {
               {/* Image */}
               <div className="w-full md:w-1/2 pl-12 md:pl-0 md:px-8">
                 <motion.div
-                  className="relative rounded-2xl overflow-hidden glass-card group"
+                  className="relative rounded-2xl overflow-hidden glass-card [backdrop-filter:none] [-webkit-backdrop-filter:none] group"
                   whileHover={{ scale: 1.03 }}
                   transition={{ duration: 0.4 }}
                 >

@@ -1,15 +1,18 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
-import { PHOTOS, repeatToFill } from "@/lib/photos";
+import { PHOTO_THUMBS, repeatToFill, toFullSize } from "@/lib/photos";
 
 // Each row needs enough photos to span a wide screen, or the loop would show a gap.
 const MIN_PHOTOS_PER_ROW = 12;
 
-// Split into 2 rows for opposite-direction scrolling
-const half = Math.ceil(PHOTOS.length / 2);
-const ROW_A = repeatToFill(PHOTOS.slice(0, half), MIN_PHOTOS_PER_ROW);
-const ROW_B = repeatToFill(PHOTOS.slice(half), MIN_PHOTOS_PER_ROW);
+// Split the small copies into 2 rows for opposite-direction scrolling
+const half = Math.ceil(PHOTO_THUMBS.length / 2);
+const ROW_A = repeatToFill(PHOTO_THUMBS.slice(0, half), MIN_PHOTOS_PER_ROW);
+const ROW_B = repeatToFill(PHOTO_THUMBS.slice(half), MIN_PHOTOS_PER_ROW);
+
+// Start loading the marquee photos this far before the section scrolls into view.
+const PRELOAD_MARGIN = "800px 0px";
 
 interface RowProps {
   items: string[];
@@ -24,7 +27,8 @@ const Row = ({ items, reverse = false, duration = 60, onPick }: RowProps) => {
   return (
     <div className="relative overflow-hidden py-2 group">
       <motion.div
-        className="flex gap-4 w-max"
+        // Minimum heights match the photo frames, so the page does not shift when photos load.
+        className="flex gap-4 w-max min-h-60 sm:min-h-72 md:min-h-80"
         animate={{ x: reverse ? ["-50%", "0%"] : ["0%", "-50%"] }}
         transition={{ duration, ease: "linear", repeat: Infinity }}
       >
@@ -32,13 +36,14 @@ const Row = ({ items, reverse = false, duration = 60, onPick }: RowProps) => {
           <button
             key={i}
             type="button"
-            onClick={() => onPick(src)}
-            className="relative shrink-0 h-60 sm:h-72 md:h-80 rounded-2xl overflow-hidden glass-card focus:outline-none focus:ring-2 focus:ring-primary/60"
+            onClick={() => onPick(toFullSize(src))}
+            className="relative shrink-0 h-60 sm:h-72 md:h-80 rounded-2xl overflow-hidden glass-card [backdrop-filter:none] [-webkit-backdrop-filter:none] focus:outline-none focus:ring-2 focus:ring-primary/60"
           >
             <img
               src={src}
               alt="Friend memory"
-              // Loaded eagerly: frame widths come from the photos, so late loading would make the row jump.
+              // Loaded eagerly once the section is near: frame widths come from the photos,
+              // so loading one at a time would make the row jump.
               loading="eager"
               className="block h-full w-auto max-w-none transition-transform duration-700 hover:scale-110"
             />
@@ -52,9 +57,25 @@ const Row = ({ items, reverse = false, duration = 60, onPick }: RowProps) => {
 
 const PhotoMarquee = () => {
   const [active, setActive] = useState<string | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  // Photos load only when the visitor nears this section, so they do not slow the first page load.
+  const [isNearView, setIsNearView] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || isNearView) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setIsNearView(true);
+      },
+      { rootMargin: PRELOAD_MARGIN },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [isNearView]);
 
   return (
-    <section className="relative py-24 sm:py-32 night-bg overflow-hidden">
+    <section ref={sectionRef} className="relative py-24 sm:py-32 night-bg overflow-hidden">
       <div className="max-w-7xl mx-auto px-4">
         <motion.div
           className="text-center mb-12"
@@ -78,8 +99,8 @@ const PhotoMarquee = () => {
         <div className="pointer-events-none absolute inset-y-0 left-0 w-24 z-10 bg-gradient-to-r from-background to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-24 z-10 bg-gradient-to-l from-background to-transparent" />
 
-        <Row items={ROW_A} duration={70} onPick={setActive} />
-        <Row items={ROW_B} reverse duration={80} onPick={setActive} />
+        <Row items={isNearView ? ROW_A : []} duration={70} onPick={setActive} />
+        <Row items={isNearView ? ROW_B : []} reverse duration={80} onPick={setActive} />
       </div>
 
       <AnimatePresence>
