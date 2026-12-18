@@ -217,6 +217,33 @@
   .night-bg {
     background: var(--gradient-night);
   }
+
+  /*
+   * Pulsing glow for large headings. A copy of the heading text sits on top, is itself
+   * invisible, and carries the peak glow; only its opacity animates. Fading opacity is
+   * handled by the graphics hardware, unlike animating text-shadow, which redraws the
+   * blurred text on every frame and was very slow on phones.
+   */
+  .glow-pulse-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+    text-shadow: 0 0 30px hsl(var(--primary-glow) / 0.9), 0 0 60px hsl(var(--primary) / 0.7), 0 0 90px hsl(var(--accent) / 0.4);
+    opacity: 0;
+    animation: glow-pulse-fade 3s ease-in-out infinite;
+    will-change: opacity;
+  }
+
+  /* Floating sparkles, run by the browser instead of JavaScript on every frame. */
+  .sparkle-float {
+    opacity: 0;
+    transform: translateY(0) scale(0);
+    animation-name: sparkle-float;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    will-change: transform, opacity;
+  }
 }
 
 @layer utilities {
@@ -253,6 +280,16 @@
   50% {
     text-shadow: 0 0 30px hsl(var(--primary-glow) / 0.9), 0 0 60px hsl(var(--primary) / 0.7), 0 0 90px hsl(var(--accent) / 0.4);
   }
+}
+
+@keyframes glow-pulse-fade {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes sparkle-float {
+  0%, 100% { opacity: 0; transform: translateY(0) scale(0); }
+  50% { opacity: 1; transform: translateY(-30px) scale(1); }
 }
 
 @keyframes shimmer {

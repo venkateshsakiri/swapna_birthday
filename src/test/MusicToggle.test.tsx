@@ -7,12 +7,15 @@ const blockedError = () => new DOMException("Autoplay blocked", "NotAllowedError
 describe("MusicToggle", () => {
   const play = vi.fn();
   const pause = vi.fn();
+  const load = vi.fn();
 
   beforeEach(() => {
     play.mockReset().mockResolvedValue(undefined);
     pause.mockReset();
+    load.mockReset();
     vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(play);
     vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(pause);
+    vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(load);
   });
 
   afterEach(() => {
@@ -41,6 +44,26 @@ describe("MusicToggle", () => {
       fireEvent.click(document.body);
     });
     expect(play).toHaveBeenCalledTimes(2);
+  });
+
+  it("starts on first touch (pointerdown) and ignores later gestures once playing", async () => {
+    play.mockRejectedValueOnce(blockedError());
+    await renderToggle();
+    await act(async () => {
+      fireEvent.pointerDown(document.body);
+    });
+    expect(play).toHaveBeenCalledTimes(2);
+    await act(async () => {
+      fireEvent.click(document.body);
+    });
+    expect(play).toHaveBeenCalledTimes(2);
+  });
+
+  it("buffers the song once the page has loaded", async () => {
+    // jsdom reports document.readyState as "complete", so buffering happens on mount.
+    await renderToggle();
+    expect(load).toHaveBeenCalledTimes(1);
+    expect(document.readyState).toBe("complete");
   });
 
   it("starts, rather than mutes, when the button is the first interaction", async () => {

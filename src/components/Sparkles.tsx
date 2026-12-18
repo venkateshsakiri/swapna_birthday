@@ -1,32 +1,31 @@
-import { motion } from "framer-motion";
+import { useMemo } from "react";
 
 const Sparkles = ({ count = 30 }: { count?: number }) => {
-  const sparkles = Array.from({ length: count }, (_, i) => ({
-    id: i,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    delay: Math.random() * 5,
-    duration: Math.random() * 4 + 4,
-    size: Math.random() * 3 + 2,
-  }));
+  // Random positions and timings, fixed for the life of the component.
+  const sparkles = useMemo(
+    () =>
+      Array.from({ length: count }, (_, i) => ({
+        id: i,
+        x: Math.random() * 100,
+        y: Math.random() * 100,
+        delay: Math.random() * 5,
+        duration: Math.random() * 4 + 4,
+        size: Math.random() * 3 + 2,
+      })),
+    [count],
+  );
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
       {sparkles.map((s) => (
-        <motion.div
+        <div
           key={s.id}
-          className="absolute"
-          style={{ left: `${s.x}%`, top: `${s.y}%` }}
-          animate={{
-            y: [0, -30, 0],
-            opacity: [0, 1, 0],
-            scale: [0, 1, 0],
-          }}
-          transition={{
-            duration: s.duration,
-            repeat: Infinity,
-            delay: s.delay,
-            ease: "easeInOut",
+          className="absolute sparkle-float"
+          style={{
+            left: `${s.x}%`,
+            top: `${s.y}%`,
+            animationDuration: `${s.duration}s`,
+            animationDelay: `${s.delay}s`,
           }}
         >
           <div
@@ -37,7 +36,7 @@ const Sparkles = ({ count = 30 }: { count?: number }) => {
               boxShadow: `0 0 ${s.size * 4}px hsl(var(--primary-glow))`,
             }}
           />
-        </motion.div>
+        </div>
       ))}
     </div>
   );

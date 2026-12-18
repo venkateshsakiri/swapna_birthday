@@ -9,13 +9,16 @@ const SOURCES = [
 ];
 
 // Events that browsers accept as a user gesture for unlocking audio playback.
-const UNLOCK_EVENTS = ["click", "touchend", "keydown"] as const;
+// pointerdown/mousedown fire on first contact, so the song starts as early as allowed;
+// touchend/click remain as fallbacks for browsers that only accept those.
+const UNLOCK_EVENTS = ["pointerdown", "mousedown", "touchend", "click", "keydown"] as const;
 
 const createAudio = () => {
   const audio = document.createElement("audio");
   audio.loop = true;
   audio.volume = 0.5;
-  audio.preload = "auto";
+  // "none": the song downloads only when it starts playing, so it does not slow the first load.
+  audio.preload = "none";
   audio.setAttribute("playsinline", "");
   audio.crossOrigin = "anonymous";
   SOURCES.forEach((s) => {
@@ -64,6 +67,25 @@ const MusicToggle = () => {
     if (!isPlayingRef.current) void startPlayback();
     return () => UNLOCK_EVENTS.forEach((name) => window.removeEventListener(name, handleGesture));
   }, [enabled, startPlayback]);
+
+  // Once the page has fully loaded, buffer the song in the background so the first tap
+  // starts it instantly, without competing with the photos during the initial load.
+  useEffect(() => {
+    const bufferSong = () => {
+      audioRef.current ??= createAudio();
+      const audio = audioRef.current;
+      // A play() already in progress (paused === false) would be aborted by load(), so skip it.
+      if (isPlayingRef.current || !audio.paused) return;
+      audio.preload = "auto";
+      audio.load();
+    };
+    if (document.readyState === "complete") {
+      bufferSong();
+      return;
+    }
+    window.addEventListener("load", bufferSong, { once: true });
+    return () => window.removeEventListener("load", bufferSong);
+  }, []);
 
   // Stop the music when the component unmounts.
   useEffect(() => {

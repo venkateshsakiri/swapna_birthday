@@ -60,7 +60,7 @@ const Appreciation = () => {
                 whileHover={{ scale: 1.1, rotate: 10 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
-                <div className="absolute inset-0 rounded-full animate-glow-pulse" style={{ boxShadow: "var(--shadow-soft-glow)" }} />
+                <div className="absolute inset-0 rounded-full" style={{ boxShadow: "var(--shadow-soft-glow)" }} />
                 <t.icon className="w-9 h-9 text-primary-foreground relative z-10" strokeWidth={1.5} />
               </motion.div>
 

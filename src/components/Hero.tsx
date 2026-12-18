@@ -55,13 +55,18 @@ const Hero = ({ name }: { name: string }) => {
         </motion.p>
 
         <motion.h1
-          className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light text-gradient glow-text leading-[1.1] mb-8 animate-glow-pulse"
+          className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light relative text-gradient glow-text leading-[1.1] mb-8"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.5, delay: 0.6, ease: [0.34, 1.56, 0.64, 1] }}
         >
           Happy Birthday<br />
           <span className="italic font-medium">{name}</span>
+          {/* Same text drawn only as a stronger glow that fades in and out (see .glow-pulse-overlay) */}
+          <span aria-hidden="true" className="glow-pulse-overlay">
+            Happy Birthday<br />
+            <span className="italic font-medium">{name}</span>
+          </span>
         </motion.h1>
 
         <motion.div

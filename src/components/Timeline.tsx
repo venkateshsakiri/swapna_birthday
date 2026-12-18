@@ -70,7 +70,7 @@ const Timeline = () => {
             >
               {/* Dot */}
               <div className="absolute left-4 md:left-1/2 w-4 h-4 rounded-full md:-translate-x-1/2 -translate-y-2 md:translate-y-0">
-                <div className="absolute inset-0 rounded-full bg-primary animate-glow-pulse" style={{ boxShadow: "0 0 20px hsl(var(--primary))" }} />
+                <div className="absolute inset-0 rounded-full bg-primary" style={{ boxShadow: "0 0 20px hsl(var(--primary))" }} />
               </div>
 
               {/* Image */}
